@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Locked Website</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Lock Screen Style */
+    #lockOverlay {
+      position: fixed;
+      inset: 0;
+      background: #111827;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+
+    .lock-card {
+      background: #ffffff;
+      padding: 28px 24px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 340px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    .lock-card h2 {
+      margin-top: 0;
+      margin-bottom: 14px;
+      font-size: 20px;
+      color: #111827;
+    }
+
+    .lock-card input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      font-size: 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
+    .lock-card button {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background: #2563eb;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .lock-card button:hover {
+      background: #1d4ed8;
+    }
+
+    #errorText {
+      color: #dc2626;
+      font-size: 14px;
+      min-height: 100px;
+      margin-top: 100px;
+      margin-bottom: 0;
+    }
+
+    /* Aapki asli website shuru mein chhupi rahegi */
+    #mainWebsite {
+      display: none;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Lock Screen -->
+  <div id="lockOverlay">
+    <div class="lock-card">
+      <h2>Website Lock</h2>
+      <input
+        type="password"
+        id="passwordInput"
+        placeholder="Password daalein"
+        onkeydown="if(event.key === 'Enter') checkPassword()"
+      />
+      <button onclick="checkPassword()">Unlock</button>
+      <p id="errorText"></p>
+    </div>
+  </div>
+
+  <!-- Yahan apni puri website ka content rakhein -->
+  <div id="..."><iframe src="https://sumanguptasky-ai.github.io/suman-gupta-aaditya/index.html/"></iframe></div>
+
+  <script>
+    const CORRECT_PASSWORD = "123450";
+
+    function checkPassword() {
+      const input = document.getElementById("passwordInput").value;
+      const errorText = document.getElementById("errorText");
+
+      if (input === CORRECT_PASSWORD) {
+        document.getElementById("lockOverlay").style.display = "none";
+        document.getElementById("mainWebsite").style.display = "block";
+      } else {
+        errorText.textContent = "Galat password! Phir se try karein.";
+      }
+    }
+  </script>
+
+</body>
+</html>
