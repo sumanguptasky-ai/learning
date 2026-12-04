@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Screen Adaptive Lock</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      font-family: Arial, sans-serif;
+      background-color: #111827;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    /* लॉक स्क्रीन */
+    #loginBox {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .lock-card {
+      background: #1f2937;
+      padding: 24px;
+      border-radius: 12px;
+      text-align: center;
+      width: 100%;
+      max-width: 350px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    .lock-card h2 {
+      margin-bottom: 14px;
+      font-size: 20px;
+    }
+
+    input[type="password"] {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      border-radius: 8px;
+      border: 1px solid #4b5563;
+      font-size: 16px;
+      color: #111827;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #1d4ed8;
+    }
+
+    #errorMsg {
+      color: #f87171;
+      font-size: 14px;
+      margin-top: 10px;
+      min-height: 18px;
+    }
+
+    /* अनलॉक होने के बाद पूरा स्क्रीन एरिया */
+    #contentArea {
+      display: none;
+      width: 100%;
+      height: 100%;
+      background: #000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .frame-box {
+      width: 100%;
+      height: 100%;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .frame-box iframe,
+    .frame-box img {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    .frame-box img {
+      object-fit: contain;
+      background: #000;
+    }
+
+    /* लैपटॉप / डेस्कटॉप के लिए: पूरा लैपटॉप साइज */
+    @media (min-width: 769px) {
+      .frame-box {
+        width: 100vw;
+        height: 100vh;
+        border-radius: 0;
+      }
+    }
+
+    /* मोबाइल के लिए: मोबाइल साइज फ्रेम */
+    @media (max-width: 768px) {
+      #contentArea {
+        padding: 12px;
+      }
+      .frame-box {
+        width: 360px;
+        max-width: 100%;
+        height: 640px;
+        max-height: 92vh;
+        border-radius: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Lock Screen -->
+  <div id="loginBox">
+    <div class="lock-card">
+      <h2>सुरक्षा लॉक</h2>
+      <input
+        type="password"
+        id="passInput"
+        placeholder="पासवर्ड दर्ज करें"
+        onkeydown="if(event.key === 'Enter') checkAccess()"
+      />
+      <button onclick="checkAccess()">अनलॉक करें</button>
+      <p id="errorMsg"></p>
+    </div>
+  </div>
+
+  <!-- Unlocked Content -->
+  <div id="contentArea">
+    <div class="frame-box">
+      <!-- OPTION 1: वेबसाइट लिंक (स्क्रीन के हिसाब से एडजस्ट होगा) -->
+      <iframe src="uman.html" allowfullscreen></iframe>
+
+      <!-- OPTION 2: फोटो (फोटो दिखानी हो तो ऊपर iframe हटाकर नीचे से <!-- --> हटा दें) -->
+      <!-- <img src="photo.jpg" alt="Protected Photo" /> -->
+    </div>
+  </div>
+
+  <script>
+    function checkAccess() {
+      const password = document.getElementById("passInput").value;
+      if (password === "123455") {
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("contentArea").style.display = "flex";
+      } else {
+        document.getElementById("errorMsg").textContent = "गलत पासवर्ड! फिर से कोशिश करें।";
+      }
+    }
+  </script>
+
+</body>
+</html>
