@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Screen Adaptive Lock</title>
+  <title>System Breach - Cinematic Hacker Intro</title>
   <style>
     * {
       margin: 0;
@@ -14,75 +14,108 @@
     html, body {
       width: 100%;
       height: 100%;
-      font-family: Arial, sans-serif;
-      background-color: #111827;
-      color: #fff;
+      background-color: #000;
+      font-family: 'Courier New', Courier, monospace;
       overflow: hidden;
     }
 
-    /* लॉक स्क्रीन */
-    #loginBox {
-      width: 100%;
-      height: 100%;
+    /* =========================================
+       1. CINEMATIC HACKER INTRO SCREEN
+       ========================================= */
+    #hackerIntro {
+      position: fixed;
+      inset: 0;
+      background: #000;
+      z-index: 9999;
       display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: 16px;
+      animation: fadeOutIntro 0.8s ease-in-out 3.6s forwards;
     }
 
-    .lock-card {
-      background: #1f2937;
-      padding: 24px;
-      border-radius: 12px;
+    #matrixCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.45;
+    }
+
+    .hacker-overlay {
+      position: relative;
+      z-index: 2;
       text-align: center;
-      width: 100%;
-      max-width: 350px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-    }
-
-    .lock-card h2 {
-      margin-bottom: 14px;
-      font-size: 20px;
-    }
-
-    input[type="password"] {
-      width: 100%;
-      padding: 10px 12px;
-      margin-bottom: 12px;
+      padding: 20px;
+      background: rgba(0, 15, 0, 0.75);
+      border: 1px solid #00ff41;
+      box-shadow: 0 0 25px rgba(0, 255, 65, 0.4), inset 0 0 15px rgba(0, 255, 65, 0.2);
       border-radius: 8px;
-      border: 1px solid #4b5563;
-      font-size: 16px;
-      color: #111827;
+      max-width: 90vw;
     }
 
-    button {
-      width: 100%;
-      padding: 10px;
-      background-color: #2563eb;
-      color: white;
-      border: none;
-      border-radius: 8px;
-      font-size: 16px;
-      cursor: pointer;
+    .glitch-title {
+      font-size: 36px;
+      font-weight: 900;
+      color: #00ff41;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      text-shadow: 2px 0 #ff003c, -2px 0 #00e5ff;
+      animation: glitchAnim 0.35s infinite alternate;
     }
 
-    button:hover {
-      background-color: #1d4ed8;
-    }
-
-    #errorMsg {
-      color: #f87171;
+    .terminal-text {
+      margin-top: 12px;
       font-size: 14px;
-      margin-top: 10px;
-      min-height: 18px;
+      color: #a7f3d0;
+      letter-spacing: 1px;
+      min-height: 20px;
     }
 
-    /* अनलॉक होने के बाद पूरा स्क्रीन एरिया */
-    #contentArea {
-      display: none;
+    .hack-bar {
+      width: 260px;
+      max-width: 80vw;
+      height: 6px;
+      background: #052e16;
+      border: 1px solid #00ff41;
+      margin: 18px auto 0;
+      overflow: hidden;
+    }
+
+    .hack-fill {
+      width: 0%;
+      height: 100%;
+      background: #00ff41;
+      box-shadow: 0 0 12px #00ff41;
+      animation: loadHack 2.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
+    }
+
+    @keyframes glitchAnim {
+      0% { transform: skewX(-4deg); text-shadow: 2px 0 #ff003c, -2px 0 #00e5ff; }
+      50% { transform: skewX(3deg); text-shadow: -2px 0 #ff003c, 2px 0 #00e5ff; }
+      100% { transform: skewX(0deg); text-shadow: 0 0 15px #00ff41; }
+    }
+
+    @keyframes loadHack {
+      0% { width: 0%; }
+      40% { width: 55%; }
+      70% { width: 82%; }
+      100% { width: 100%; }
+    }
+
+    @keyframes fadeOutIntro {
+      0% { opacity: 1; transform: scale(1); visibility: visible; }
+      100% { opacity: 0; transform: scale(1.1); visibility: hidden; pointer-events: none; }
+    }
+
+    /* =========================================
+       2. MAIN IFRAME CONTAINER (लैपटॉप और मोबाइल एडजस्टेबल)
+       ========================================= */
+    #mainContainer {
       width: 100%;
       height: 100%;
       background: #000;
+      display: flex;
       justify-content: center;
       align-items: center;
     }
@@ -94,81 +127,102 @@
       overflow: hidden;
     }
 
-    .frame-box iframe,
-    .frame-box img {
+    .frame-box iframe {
       width: 100%;
       height: 100%;
       border: none;
       display: block;
     }
 
-    .frame-box img {
-      object-fit: contain;
-      background: #000;
-    }
-
-    /* लैपटॉप / डेस्कटॉप के लिए: पूरा लैपटॉप साइज */
+    /* लैपटॉप / डेस्कटॉप के लिए */
     @media (min-width: 769px) {
       .frame-box {
         width: 100vw;
         height: 100vh;
-        border-radius: 0;
       }
     }
 
-    /* मोबाइल के लिए: मोबाइल साइज फ्रेम */
+    /* मोबाइल के लिए */
     @media (max-width: 768px) {
-      #contentArea {
-        padding: 12px;
+      .glitch-title {
+        font-size: 24px;
+        letter-spacing: 2px;
       }
       .frame-box {
-        width: 360px;
-        max-width: 100%;
-        height: 640px;
-        max-height: 92vh;
-        border-radius: 16px;
+        width: 100vw;
+        height: 100vh;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Lock Screen -->
-  <div id="loginBox">
-    <div class="lock-card">
-      <h2>सुरक्षा लॉक</h2>
-      <input
-        type="password"
-        id="passInput"
-        placeholder="पासवर्ड दर्ज करें"
-        onkeydown="if(event.key === 'Enter') checkAccess()"
-      />
-      <button onclick="checkAccess()">अनलॉक करें</button>
-      <p id="errorMsg"></p>
+  <!-- 1. Cinematic Hacker Intro -->
+  <div id="hackerIntro">
+    <canvas id="matrixCanvas"></canvas>
+    <div class="hacker-overlay">
+      <div class="glitch-title">ACCESS HACKER SUMAN</div>
+      <div class="terminal-text" id="termStatus">&gt; BYPASSING FIREWALL...</div>
+      <div class="hack-bar">
+        <div class="hack-fill"></div>
+      </div>
     </div>
   </div>
 
-  <!-- Unlocked Content -->
-  <div id="contentArea">
+  <!-- 2. Main Website Link (बिना पासवर्ड के सीधा खुलेगा) -->
+  <div id="mainContainer">
     <div class="frame-box">
-      <!-- OPTION 1: वेबसाइट लिंक (स्क्रीन के हिसाब से एडजस्ट होगा) -->
-      <iframe src="https://sumanguptasky-ai.github.io/suman-gupta-aaditya/" allowfullscreen></iframe>
-
-      <!-- OPTION 2: फोटो (फोटो दिखानी हो तो ऊपर iframe हटाकर नीचे से <!-- --> हटा दें) -->
-      <!-- <img src="photo.jpg" alt="Protected Photo" /> -->
+      <!-- यहाँ अपना दूसरा लिंक (href / src) डालें -->
+      <iframe src="https://sumanguptasky-ai.github.io/suman-gupta-aaditya/index.html/" allowfullscreen></iframe>
     </div>
   </div>
 
   <script>
-    function checkAccess() {
-      const password = document.getElementById("passInput").value;
-      if (password === "123455") {
-        document.getElementById("loginBox").style.display = "none";
-        document.getElementById("contentArea").style.display = "flex";
-      } else {
-        document.getElementById("errorMsg").textContent = "गलत पासवर्ड! फिर से कोशिश करें।";
+    // 1. Matrix Falling Code Effect
+    const canvas = document.getElementById("matrixCanvas");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const chars = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ#$%&*@";
+    const fontSize = 16;
+    const columns = canvas.width / fontSize;
+    const drops = Array(Math.floor(columns)).fill(1);
+
+    function drawMatrix() {
+      ctx.fillStyle = "rgba(0, 0, 0, 0.08)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = "#00ff41";
+      ctx.font = fontSize + "px monospace";
+
+      for (let i = 0; i < drops.length; i++) {
+        const text = chars[Math.floor(Math.random() * chars.length)];
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+          drops[i] = 0;
+        }
+        drops[i]++;
       }
     }
+
+    const matrixInterval = setInterval(drawMatrix, 35);
+
+    // 2. Hacker Terminal Text Animation
+    const statusEl = document.getElementById("termStatus");
+    setTimeout(() => {
+      statusEl.textContent = "> DECRYPTING SYSTEM DATA [89%]...";
+    }, 1100);
+    setTimeout(() => {
+      statusEl.textContent = "> CONNECTION ESTABLISHED. WELCOME!";
+    }, 2300);
+
+    // एनिमेशन खत्म होने पर बैकग्राउंड प्रोसेस बंद करें
+    setTimeout(() => {
+      clearInterval(matrixInterval);
+    }, 4500);
   </script>
 
 </body>
