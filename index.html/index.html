@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop Ledger & Billing System</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --success: #059669;
+      --danger: #dc2626;
+      --warning: #d97706;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* Login Screen */
+    #loginScreen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    }
+
+    .login-box {
+      background: var(--card);
+      padding: 32px;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.2);
+    }
+
+    .login-box h2 {
+      margin-bottom: 8px;
+      color: var(--primary-dark);
+    }
+
+    .login-box p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+
+    /* App Layout */
+    #appScreen {
+      display: none;
+    }
+
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .shop-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .shop-brand h1 {
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    nav {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      padding: 12px 16px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--muted);
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    main {
+      max-width: 1280px;
+      margin: 24px auto;
+      padding: 0 20px 40px;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      margin-bottom: 18px;
+    }
+
+    .card h3 {
+      margin-bottom: 14px;
+      font-size: 1.05rem;
+    }
+
+    .kpi-title {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .kpi-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .text-success { color: var(--success); }
+    .text-danger { color: var(--danger); }
+    .text-warning { color: var(--warning); }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: #fff;
+      border: 1px solid #d1d5db;
+      color: var(--text);
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.82rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th {
+      background: #f9fafb;
+      font-weight: 700;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .badge {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .badge-paid { background: #d1fae5; color: #065f46; }
+    .badge-due { background: #fee2e2; color: #991b1b; }
+    .badge-in { background: #dbeafe; color: #1e40af; }
+    .badge-out { background: #fef3c7; color: #92400e; }
+
+    /* Receipt Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 16px;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      padding: 24px;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 460px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .receipt-header {
+      text-align: center;
+      border-bottom: 1px dashed #9ca3af;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .receipt-footer {
+      border-top: 1px dashed #9ca3af;
+      padding-top: 10px;
+      margin-top: 12px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #receiptModal, #receiptModal * { visibility: visible; }
+      #receiptModal {
+        position: static;
+        background: none;
+        padding: 0;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Login Screen -->
+  <div id="loginScreen">
+    <div class="login-box">
+      <h2 id="loginShopTitle">Shop Login</h2>
+      <p>Enter your password to access the system (Default password: <code>1234</code>)</p>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="Enter password" required />
+        </div>
+        <button type="submit" class="btn-primary" style="width: 100%;">Login</button>
+      </form>
+      <p id="loginError" class="text-danger" style="margin-top: 10px; font-size: 0.85rem;"></p>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div id="appScreen">
+    <header>
+      <div class="shop-brand">
+        <h1 id="headerShopName">My Shop</h1>
+        <button class="btn-outline btn-sm" onclick="editShopDetails()">Edit Shop Name / Address</button>
+      </div>
+      <div class="header-actions">
+        <span id="headerShopAddress" style="font-size: 0.85rem; color: var(--muted);"></span>
+        <button class="btn-outline btn-sm" onclick="changePassword()">Change Password</button>
+        <button class="btn-danger btn-sm" onclick="logout()">Lock</button>
+      </div>
+    </header>
+
+    <nav>
+      <button class="nav-btn active" data-tab="dashboard">Dashboard & Charts</button>
+      <button class="nav-btn" data-tab="billing">Billing & Customers</button>
+      <button class="nav-btn" data-tab="products">Products & Stock</button>
+      <button class="nav-btn" data-tab="suppliers">Suppliers & Tax</button>
+      <button class="nav-btn" data-tab="history">History (Stock In/Out & Logs)</button>
+    </nav>
+
+    <main>
+      <!-- 1. DASHBOARD -->
+      <section id="dashboard" class="tab-content active">
+        <div class="grid-4">
+          <div class="card">
+            <div class="kpi-title">Total Sales</div>
+            <div class="kpi-value" id="kpiSales">₹0</div>
+          </div>
+          <div class="card">
+            <div class="kpi-title">Net Profit / Loss</div>
+            <div class="kpi-value" id="kpiPnL">₹0</div>
+          </div>
+          <div class="card">
+            <div class="kpi-title">Total Credit / Due</div>
+            <div class="kpi-value text-danger" id="kpiDue">₹0</div>
+          </div>
+          <div class="card">
+            <div class="kpi-title">Payment Breakdown (Cash / Online / Card)</div>
+            <div style="font-size: 0.88rem; margin-top: 6px;" id="kpiPaymentModes"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Monthly Profit & Loss Chart</h3>
+            <canvas id="pnlChart" height="170"></canvas>
+          </div>
+          <div class="card">
+            <h3>Monthly Sales Chart</h3>
+            <canvas id="salesChart" height="170"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. BILLING & CUSTOMERS -->
+      <section id="billing" class="tab-content">
+        <div class="card">
+          <h3>Create New Bill</h3>
+          <form id="billingForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Customer Name *</label>
+                <input type="text" id="custName" placeholder="Enter customer name" required />
+              </div>
+              <div class="form-group">
+                <label>Mobile Number</label>
+                <input type="tel" id="custPhone" placeholder="Enter mobile number" />
+              </div>
+              <div class="form-group">
+                <label>Bill Date</label>
+                <input type="date" id="billDate" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Select Product *</label>
+                <select id="billProductSelect" onchange="syncBillPrice()" required></select>
+              </div>
+              <div class="form-group">
+                <label>Quantity (Qty) *</label>
+                <input type="number" id="billQty" min="1" value="1" oninput="calcBillTotal()" required />
+              </div>
+              <div class="form-group">
+                <label>Selling Price per Unit (₹)</label>
+                <input type="number" id="billSellPrice" step="0.01" min="0" oninput="calcBillTotal()" required />
+              </div>
+              <div class="form-group">
+                <label>Tax / GST (%)</label>
+                <input type="number" id="billTaxPct" step="0.1" min="0" value="0" oninput="calcBillTotal()" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Payment Mode *</label>
+                <select id="billPayMode" onchange="calcBillTotal()">
+                  <option value="Cash">Cash</option>
+                  <option value="Online">Online Payment (UPI / Online)</option>
+                  <option value="Card">Card</option>
+                  <option value="Credit/Due">Credit / Due (Udhar)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Paid Amount (₹)</label>
+                <input type="number" id="billPaidAmount" step="0.01" min="0" value="0" oninput="calcBillTotal()" />
+              </div>
+              <div class="form-group">
+                <label>Grand Total (₹)</label>
+                <input type="text" id="billGrandTotal" readonly style="font-weight: 700; background: #f9fafb;" />
+              </div>
+              <div class="form-group">
+                <label>Balance Due (₹)</label>
+                <input type="text" id="billDueAmount" readonly style="font-weight: 700; color: var(--danger); background: #f9fafb;" />
+              </div>
+            </div>
+
+            <button type="submit" class="btn-success">Save Bill & View Receipt</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Customer & Billing Records</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Bill #</th>
+                  <th>Date</th>
+                  <th>Customer & Mobile</th>
+                  <th>Product x Qty</th>
+                  <th>Total (Incl. Tax)</th>
+                  <th>Mode</th>
+                  <th>Due</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="billsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. PRODUCTS & STOCK -->
+      <section id="products" class="tab-content">
+        <div class="card">
+          <h3>Add or Update Product</h3>
+          <form id="productForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Product Name *</label>
+                <input type="text" id="prodName" placeholder="e.g., Curd / Milk / Item" required />
+              </div>
+              <div class="form-group">
+                <label>Cost Price (₹) *</label>
+                <input type="number" id="prodCost" step="0.01" min="0" required />
+              </div>
+              <div class="form-group">
+                <label>Selling Price (₹) *</label>
+                <input type="number" id="prodPrice" step="0.01" min="0" required />
+              </div>
+              <div class="form-group">
+                <label>Opening Stock (Qty) *</label>
+                <input type="number" id="prodStock" min="0" value="0" required />
+              </div>
+            </div>
+            <button type="submit" class="btn-primary">Save Product</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Product List & Stock Control</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Cost Price</th>
+                  <th>Selling Price</th>
+                  <th>Available Stock</th>
+                  <th>Adjust Stock</th>
+                  <th>Delete</th>
+                </tr>
+              </thead>
+              <tbody id="productsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. SUPPLIERS & TAX -->
+      <section id="suppliers" class="tab-content">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Add Supplier Entry (Stock In / Payment)</h3>
+            <form id="supplierForm">
+              <div class="form-group">
+                <label>Supplier Name *</label>
+                <input type="text" id="supName" placeholder="Enter supplier name" required />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Product (Adds to Stock)</label>
+                  <select id="supProductSelect">
+                    <option value="">-- No Product --</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Quantity (Qty)</label>
+                  <input type="number" id="supQty" min="0" value="0" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Total Supplier Bill (₹) *</label>
+                  <input type="number" id="supTotal" step="0.01" min="0" required />
+                </div>
+                <div class="form-group">
+                  <label>Amount Paid (₹) *</label>
+                  <input type="number" id="supPaid" step="0.01" min="0" required />
+                </div>
+              </div>
+              <button type="submit" class="btn-primary">Save Supplier Entry</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>Tax / GST Summary</h3>
+            <div class="form-group">
+              <label>Default GST / Tax Rate (%)</label>
+              <input type="number" id="defaultTaxRate" step="0.1" min="0" onchange="saveDefaultTax()" />
+            </div>
+            <p style="margin-top: 12px;">Total Collected Tax: <strong id="totalCollectedTax">₹0.00</strong></p>
+            <p style="margin-top: 6px; color: var(--muted); font-size: 0.88rem;">This rate will automatically apply when creating a new bill (you can also edit it per bill).</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Supplier Ledger</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Supplier</th>
+                  <th>Details</th>
+                  <th>Total Amount</th>
+                  <th>Paid</th>
+                  <th>Due</th>
+                </tr>
+              </thead>
+              <tbody id="suppliersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. HISTORY -->
+      <section id="history" class="tab-content">
+        <div class="card">
+          <h3>Stock & Transaction History (Stock In / Out & Activity Log)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date & Time</th>
+                  <th>Type</th>
+                  <th>Description</th>
+                  <th>Change / Amount</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Receipt Modal -->
+  <div id="receiptModal" class="modal">
+    <div class="modal-box">
+      <div id="receiptContent"></div>
+      <div class="no-print" style="display: flex; gap: 10px; margin-top: 16px; justify-content: flex-end;">
+        <button class="btn-primary" onclick="window.print()">Print / Save PDF</button>
+        <button class="btn-outline" onclick="closeReceipt()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "shop_ledger_app_en_v1";
+
+    const defaultState = {
+      password: "1234",
+      shopName: "Sujal Sunayan Shop",
+      shopAddress: "Main Market",
+      defaultTax: 0,
+      products: [
+        { id: 1, name: "Curd (1 kg)", cost: 80, price: 100, stock: 25 },
+        { id: 2, name: "Milk (1 L)", cost: 55, price: 65, stock: 40 }
+      ],
+      bills: [],
+      suppliers: [],
+      history: []
+    };
+
+    let state = loadState();
+    let pnlChartInstance = null;
+    let salesChartInstance = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        return { ...structuredClone(defaultState), ...JSON.parse(raw) };
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function addHistory(type, detail, amountOrQty) {
+      state.history.unshift({
+        time: new Date().toLocaleString("en-IN"),
+        type,
+        detail,
+        amountOrQty
+      });
+    }
+
+    // Login & Auth
+    document.getElementById("loginShopTitle").textContent = state.shopName + " — Login";
+
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const pass = document.getElementById("loginPassword").value;
+      if (pass === state.password) {
+        document.getElementById("loginScreen").style.display = "none";
+        document.getElementById("appScreen").style.display = "block";
+        document.getElementById("loginPassword").value = "";
+        document.getElementById("loginError").textContent = "";
+        initApp();
+      } else {
+        document.getElementById("loginError").textContent = "Incorrect password! Please try again.";
+      }
+    });
+
+    function logout() {
+      document.getElementById("appScreen").style.display = "none";
+      document.getElementById("loginScreen").style.display = "flex";
+    }
+
+    function changePassword() {
+      const current = prompt("Enter current password:");
+      if (current === null) return;
+      if (current !== state.password) {
+        alert("Current password is incorrect.");
+        return;
+      }
+      const nextPass = prompt("Enter new password:");
+      if (nextPass && nextPass.trim().length >= 3) {
+        state.password = nextPass.trim();
+        saveState();
+        alert("Password changed successfully.");
+      } else {
+        alert("Please choose a password with at least 3 characters.");
+      }
+    }
+
+    function editShopDetails() {
+      const name = prompt("Enter new shop name:", state.shopName);
+      if (name && name.trim()) state.shopName = name.trim();
+      const addr = prompt("Enter shop address / details:", state.shopAddress);
+      if (addr !== null) state.shopAddress = addr.trim();
+      saveState();
+      renderHeader();
+    }
+
+    function renderHeader() {
+      document.getElementById("headerShopName").textContent = state.shopName;
+      document.getElementById("headerShopAddress").textContent = state.shopAddress;
+      document.title = state.shopName + " — Ledger & Billing";
+    }
+
+    // Tabs
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-content").forEach((t) => t.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+        if (btn.dataset.tab === "dashboard") renderCharts();
+      });
+    });
+
+    function initApp() {
+      renderHeader();
+      document.getElementById("billDate").valueAsDate = new Date();
+      document.getElementById("defaultTaxRate").value = state.defaultTax;
+      document.getElementById("billTaxPct").value = state.defaultTax;
+      refreshAll();
+    }
+
+    function refreshAll() {
+      renderProductSelects();
+      renderProductsTable();
+      renderBillsTable();
+      renderSuppliersTable();
+      renderHistoryTable();
+      renderKPIs();
+      renderCharts();
+    }
+
+    // Products & Stock
+    document.getElementById("productForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("prodName").value.trim();
+      const cost = parseFloat(document.getElementById("prodCost").value) || 0;
+      const price = parseFloat(document.getElementById("prodPrice").value) || 0;
+      const stock = parseInt(document.getElementById("prodStock").value, 10) || 0;
+
+      const existing = state.products.find((p) => p.name.toLowerCase() === name.toLowerCase());
+      if (existing) {
+        existing.cost = cost;
+        existing.price = price;
+        existing.stock += stock;
+        addHistory("STOCK IN", `Added stock to ${name}`, `+${stock}`);
+      } else {
+        state.products.push({ id: Date.now(), name, cost, price, stock });
+        addHistory("NEW PRODUCT", `Added new product: ${name}`, `Stock: ${stock}`);
+      }
+
+      saveState();
+      e.target.reset();
+      document.getElementById("prodStock").value = 0;
+      refreshAll();
+    });
+
+    function adjustStock(id, delta) {
+      const prod = state.products.find((p) => p.id === id);
+      if (!prod) return;
+      if (prod.stock + delta < 0) {
+        alert("Stock cannot be less than zero.");
+        return;
+      }
+      prod.stock += delta;
+      addHistory(delta >= 0 ? "STOCK IN" : "STOCK OUT", `${prod.name} stock updated`, `${delta >= 0 ? "+" : ""}${delta}`);
+      saveState();
+      refreshAll();
+    }
+
+    function deleteProduct(id) {
+      if (!confirm("Are you sure you want to delete this product?")) return;
+      state.products = state.products.filter((p) => p.id !== id);
+      saveState();
+      refreshAll();
+    }
+
+    function renderProductSelects() {
+      const billSel = document.getElementById("billProductSelect");
+      const supSel = document.getElementById("supProductSelect");
+      billSel.innerHTML = "";
+      supSel.innerHTML = `<option value="">-- No Product --</option>`;
+
+      state.products.forEach((p) => {
+        const opt1 = document.createElement("option");
+        opt1.value = p.id;
+        opt1.textContent = `${p.name} (₹${p.price} | Stock: ${p.stock})`;
+        billSel.appendChild(opt1);
+
+        const opt2 = document.createElement("option");
+        opt2.value = p.id;
+        opt2.textContent = p.name;
+        supSel.appendChild(opt2);
+      });
+      syncBillPrice();
+    }
+
+    function syncBillPrice() {
+      const id = parseInt(document.getElementById("billProductSelect").value, 10);
+      const prod = state.products.find((p) => p.id === id);
+      if (prod) {
+        document.getElementById("billSellPrice").value = prod.price;
+      }
+      calcBillTotal();
+    }
+
+    function calcBillTotal() {
+      const qty = parseFloat(document.getElementById("billQty").value) || 0;
+      const price = parseFloat(document.getElementById("billSellPrice").value) || 0;
+      const taxPct = parseFloat(document.getElementById("billTaxPct").value) || 0;
+      const mode = document.getElementById("billPayMode").value;
+
+      const sub = qty * price;
+      const taxAmt = (sub * taxPct) / 100;
+      const total = sub + taxAmt;
+
+      const paidInput = document.getElementById("billPaidAmount");
+      if (mode !== "Credit/Due" && document.activeElement !== paidInput) {
+        paidInput.value = total.toFixed(2);
+      }
+
+      const paid = parseFloat(paidInput.value) || 0;
+      const due = Math.max(0, total - paid);
+
+      document.getElementById("billGrandTotal").value = `₹${total.toFixed(2)}`;
+      document.getElementById("billDueAmount").value = `₹${due.toFixed(2)}`;
+    }
+
+    // Billing
+    document.getElementById("billingForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const custName = document.getElementById("custName").value.trim();
+      const custPhone = document.getElementById("custPhone").value.trim();
+      const date = document.getElementById("billDate").value;
+      const prodId = parseInt(document.getElementById("billProductSelect").value, 10);
+      const qty = parseInt(document.getElementById("billQty").value, 10) || 1;
+      const sellPrice = parseFloat(document.getElementById("billSellPrice").value) || 0;
+      const taxPct = parseFloat(document.getElementById("billTaxPct").value) || 0;
+      const payMode = document.getElementById("billPayMode").value;
+      const paidAmount = parseFloat(document.getElementById("billPaidAmount").value) || 0;
+
+      const prod = state.products.find((p) => p.id === prodId);
+      if (!prod) {
+        alert("Please add a product first.");
+        return;
+      }
+
+      if (prod.stock < qty) {
+        if (!confirm(`Only ${prod.stock} units available in stock. Do you still want to create this bill?`)) return;
+      }
+
+      const subTotal = qty * sellPrice;
+      const taxAmount = (subTotal * taxPct) / 100;
+      const grandTotal = subTotal + taxAmount;
+      const dueAmount = Math.max(0, grandTotal - paidAmount);
+      const costTotal = qty * prod.cost;
+      const profit = subTotal - costTotal;
+
+      prod.stock = Math.max(0, prod.stock - qty);
+
+      const bill = {
+        id: "INV-" + String(Date.now()).slice(-6),
+        date,
+        custName,
+        custPhone,
+        productName: prod.name,
+        qty,
+        sellPrice,
+        taxPct,
+        taxAmount,
+        grandTotal,
+        payMode,
+        paidAmount,
+        dueAmount,
+        profit
+      };
+
+      state.bills.unshift(bill);
+      addHistory("SALE / STOCK OUT", `Sold ${prod.name} (${qty}) to ${custName}`, `₹${grandTotal.toFixed(2)}`);
+      saveState();
+      refreshAll();
+      openReceipt(bill.id);
+
+      document.getElementById("custName").value = "";
+      document.getElementById("custPhone").value = "";
+      document.getElementById("billQty").value = 1;
+      calcBillTotal();
+    });
+
+    function markBillPaid(billId) {
+      const bill = state.bills.find((b) => b.id === billId);
+      if (!bill || bill.dueAmount <= 0) return;
+      bill.paidAmount = bill.grandTotal;
+      bill.dueAmount = 0;
+      addHistory("PAYMENT RECEIVED", `Balance cleared for ${bill.id} (${bill.custName})`, `₹${bill.grandTotal.toFixed(2)}`);
+      saveState();
+      refreshAll();
+    }
+
+    function openReceipt(billId) {
+      const b = state.bills.find((x) => x.id === billId);
+      if (!b) return;
+      document.getElementById("receiptContent").innerHTML = `
+        <div class="receipt-header">
+          <h2>${escapeHtml(state.shopName)}</h2>
+          <div>${escapeHtml(state.shopAddress)}</div>
+          <div style="font-size: 0.85rem; margin-top: 4px;">Bill #: <strong>${b.id}</strong> | Date: ${b.date}</div>
+        </div>
+        <div style="margin-bottom: 10px; font-size: 0.92rem;">
+          <div><strong>Customer:</strong> ${escapeHtml(b.custName)} ${b.custPhone ? `(${escapeHtml(b.custPhone)})` : ""}</div>
+          <div><strong>Payment Mode:</strong> ${b.payMode}</div>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>${escapeHtml(b.productName)}</td>
+              <td>${b.qty}</td>
+              <td>₹${b.sellPrice.toFixed(2)}</td>
+              <td>₹${(b.qty * b.sellPrice).toFixed(2)}</td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="margin-top: 12px; font-size: 0.92rem;">
+          <div>Tax (${b.taxPct}%): <strong>₹${b.taxAmount.toFixed(2)}</strong></div>
+          <div>Grand Total: <strong>₹${b.grandTotal.toFixed(2)}</strong></div>
+          <div>Paid Amount: <strong>₹${b.paidAmount.toFixed(2)}</strong></div>
+          <div class="text-danger">Balance Due: <strong>₹${b.dueAmount.toFixed(2)}</strong></div>
+        </div>
+        <div class="receipt-footer">Thank you! Visit again.</div>
+      `;
+      document.getElementById("receiptModal").classList.add("open");
+    }
+
+    function closeReceipt() {
+      document.getElementById("receiptModal").classList.remove("open");
+    }
+
+    // Suppliers & Tax
+    document.getElementById("supplierForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const supName = document.getElementById("supName").value.trim();
+      const prodId = parseInt(document.getElementById("supProductSelect").value, 10);
+      const supQty = parseInt(document.getElementById("supQty").value, 10) || 0;
+      const total = parseFloat(document.getElementById("supTotal").value) || 0;
+      const paid = parseFloat(document.getElementById("supPaid").value) || 0;
+      const due = Math.max(0, total - paid);
+
+      let detailText = "Supplier Bill";
+      if (prodId && supQty > 0) {
+        const prod = state.products.find((p) => p.id === prodId);
+        if (prod) {
+          prod.stock += supQty;
+          detailText = `${prod.name} (+${supQty})`;
+          addHistory("STOCK IN", `Received ${prod.name} from ${supName}`, `+${supQty}`);
+        }
+      }
+
+      state.suppliers.unshift({
+        id: Date.now(),
+        date: new Date().toISOString().slice(0, 10),
+        supName,
+        detailText,
+        total,
+        paid,
+        due
+      });
+
+      saveState();
+      e.target.reset();
+      document.getElementById("supQty").value = 0;
+      refreshAll();
+    });
+
+    function saveDefaultTax() {
+      const val = parseFloat(document.getElementById("defaultTaxRate").value) || 0;
+      state.defaultTax = Math.max(0, val);
+      document.getElementById("billTaxPct").value = state.defaultTax;
+      saveState();
+      calcBillTotal();
+    }
+
+    // Render Tables & KPIs
+    function renderProductsTable() {
+      const tbody = document.getElementById("productsTableBody");
+      tbody.innerHTML = "";
+      state.products.forEach((p) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${escapeHtml(p.name)}</strong></td>
+          <td>₹${p.cost.toFixed(2)}</td>
+          <td>₹${p.price.toFixed(2)}</td>
+          <td>${p.stock}</td>
+          <td>
+            <button class="btn-outline btn-sm" onclick="adjustStock(${p.id}, 1)">+1</button>
+            <button class="btn-outline btn-sm" onclick="adjustStock(${p.id}, -1)">-1</button>
+          </td>
+          <td><button class="btn-danger btn-sm" onclick="deleteProduct(${p.id})">Delete</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderBillsTable() {
+      const tbody = document.getElementById("billsTableBody");
+      tbody.innerHTML = "";
+      state.bills.forEach((b) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${b.id}</td>
+          <td>${b.date}</td>
+          <td>${escapeHtml(b.custName)}<br><small style="color:var(--muted)">${escapeHtml(b.custPhone || "")}</small></td>
+          <td>${escapeHtml(b.productName)} x ${b.qty}</td>
+          <td><strong>₹${b.grandTotal.toFixed(2)}</strong></td>
+          <td><span class="badge ${b.dueAmount > 0 ? "badge-due" : "badge-paid"}">${b.payMode}</span></td>
+          <td class="text-danger"><strong>₹${b.dueAmount.toFixed(2)}</strong></td>
+          <td>
+            <button class="btn-outline btn-sm" onclick="openReceipt('${b.id}')">Receipt</button>
+            ${b.dueAmount > 0 ? `<button class="btn-success btn-sm" onclick="markBillPaid('${b.id}')">Mark Paid</button>` : ""}
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderSuppliersTable() {
+      const tbody = document.getElementById("suppliersTableBody");
+      tbody.innerHTML = "";
+      state.suppliers.forEach((s) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${s.date}</td>
+          <td><strong>${escapeHtml(s.supName)}</strong></td>
+          <td>${escapeHtml(s.detailText)}</td>
+          <td>₹${s.total.toFixed(2)}</td>
+          <td>₹${s.paid.toFixed(2)}</td>
+          <td class="text-danger"><strong>₹${s.due.toFixed(2)}</strong></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderHistoryTable() {
+      const tbody = document.getElementById("historyTableBody");
+      tbody.innerHTML = "";
+      state.history.forEach((h) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${h.time}</td>
+          <td><span class="badge ${h.type.includes("IN") ? "badge-in" : "badge-out"}">${h.type}</span></td>
+          <td>${escapeHtml(h.detail)}</td>
+          <td><strong>${escapeHtml(String(h.amountOrQty))}</strong></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderKPIs() {
+      const totalSales = state.bills.reduce((acc, b) => acc + b.grandTotal, 0);
+      const totalProfit = state.bills.reduce((acc, b) => acc + b.profit, 0);
+      const totalDue = state.bills.reduce((acc, b) => acc + b.dueAmount, 0);
+      const totalTax = state.bills.reduce((acc, b) => acc + b.taxAmount, 0);
+
+      let cash = 0, online = 0, card = 0;
+      state.bills.forEach((b) => {
+        if (b.payMode === "Cash") cash += b.paidAmount;
+        else if (b.payMode === "Online") online += b.paidAmount;
+        else if (b.payMode === "Card") card += b.paidAmount;
+        else cash += b.paidAmount;
+      });
+
+      document.getElementById("kpiSales").textContent = `₹${totalSales.toFixed(2)}`;
+      const pnlEl = document.getElementById("kpiPnL");
+      pnlEl.textContent = `₹${totalProfit.toFixed(2)}`;
+      pnlEl.className = "kpi-value " + (totalProfit >= 0 ? "text-success" : "text-danger");
+
+      document.getElementById("kpiDue").textContent = `₹${totalDue.toFixed(2)}`;
+      document.getElementById("kpiPaymentModes").innerHTML =
+        `Cash: <b>₹${cash.toFixed(0)}</b> | Online: <b>₹${online.toFixed(0)}</b> | Card: <b>₹${card.toFixed(0)}</b>`;
+      document.getElementById("totalCollectedTax").textContent = `₹${totalTax.toFixed(2)}`;
+    }
+
+    function renderCharts() {
+      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const monthlySales = new Array(12).fill(0);
+      const monthlyPnL = new Array(12).fill(0);
+
+      state.bills.forEach((b) => {
+        const m = new Date(b.date).getMonth();
+        if (!Number.isNaN(m)) {
+          monthlySales[m] += b.grandTotal;
+          monthlyPnL[m] += b.profit;
+        }
+      });
+
+      const pnlCtx = document.getElementById("pnlChart").getContext("2d");
+      const salesCtx = document.getElementById("salesChart").getContext("2d");
+
+      if (pnlChartInstance) pnlChartInstance.destroy();
+      if (salesChartInstance) salesChartInstance.destroy();
+
+      pnlChartInstance = new Chart(pnlCtx, {
+        type: "bar",
+        data: {
+          labels: months,
+          datasets: [{
+            label: "Monthly Profit / Loss (₹)",
+            data: monthlyPnL,
+            backgroundColor: monthlyPnL.map((v) => (v >= 0 ? "rgba(5, 150, 105, 0.75)" : "rgba(220, 38, 38, 0.75)"))
+          }]
+        },
+        options: { responsive: true }
+      });
+
+      salesChartInstance = new Chart(salesCtx, {
+        type: "line",
+        data: {
+          labels: months,
+          datasets: [{
+            label: "Monthly Sales (₹)",
+            data: monthlySales,
+            borderColor: "#1d4ed8",
+            backgroundColor: "rgba(29, 78, 216, 0.15)",
+            fill: true,
+            tension: 0.3
+          }]
+        },
+        options: { responsive: true }
+      });
+    }
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+  </script>
+</body>
+</html>
