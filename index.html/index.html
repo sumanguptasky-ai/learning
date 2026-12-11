@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SS SUMAN HACKER // SYSTEM OVERRIDE</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #000;
+      color: #fff;
+      font-family: 'Courier New', Courier, monospace;
+      overflow: hidden;
+    }
+
+    /* =====================================================
+       1. ADVANCED CINEMATIC HACKER INTRO (SS SUMAN HACKER)
+       ===================================================== */
+    #sumanHackerIntro {
+      position: fixed;
+      inset: 0;
+      background: #000;
+      z-index: 99999;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      animation: screenShake 0.13s infinite, endIntro 0.75s ease-in-out 4.5s forwards;
+    }
+
+    /* CRT Scanlines & Red Vignette */
+    #sumanHackerIntro::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(0, 0, 0, 0.4) 0px,
+          rgba(0, 0, 0, 0.4) 2px,
+          transparent 2px,
+          transparent 4px
+        ),
+        radial-gradient(circle at center, transparent 30%, rgba(255, 0, 34, 0.5) 100%);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    /* Laser Sweep Line */
+    .laser-scan {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: #ff002b;
+      box-shadow: 0 0 20px #ff002b, 0 0 40px #ff002b;
+      z-index: 3;
+      animation: scanMove 1.4s linear infinite;
+      pointer-events: none;
+    }
+
+    /* Rotating Cyber Radar Ring */
+    .cyber-ring {
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      max-width: 88vw;
+      max-height: 88vw;
+      border: 2px dashed rgba(255, 0, 43, 0.45);
+      border-radius: 50%;
+      z-index: 2;
+      animation: spinRing 4s linear infinite;
+      pointer-events: none;
+    }
+
+    .red-flash {
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 0, 35, 0.25);
+      z-index: 2;
+      opacity: 0;
+      animation: alarmFlash 0.55s infinite;
+      pointer-events: none;
+    }
+
+    #matrixCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      opacity: 0.75;
+    }
+
+    .breach-box {
+      position: relative;
+      z-index: 5;
+      width: 92%;
+      max-width: 580px;
+      background: rgba(8, 0, 2, 0.9);
+      border: 2px solid #ff002b;
+      box-shadow:
+        0 0 40px rgba(255, 0, 43, 0.85),
+        0 0 90px rgba(255, 0, 43, 0.45),
+        inset 0 0 30px rgba(255, 0, 43, 0.35);
+      padding: 28px 20px;
+      text-align: center;
+      border-radius: 6px;
+    }
+
+    .skull-alert {
+      font-size: 48px;
+      color: #ff002b;
+      text-shadow: 0 0 25px #ff002b;
+      animation: pulseDanger 0.3s infinite alternate;
+      margin-bottom: 6px;
+    }
+
+    .danger-badge {
+      display: inline-block;
+      background: #ff002b;
+      color: #000;
+      font-weight: 900;
+      font-size: 12px;
+      letter-spacing: 3px;
+      padding: 4px 14px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .scary-title {
+      font-size: 34px;
+      font-weight: 900;
+      color: #ff002b;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-shadow: 3px 0 #00ff41, -3px 0 #ffffff;
+      animation: hardGlitch 0.18s infinite;
+    }
+
+    .sub-warning {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #00ff41;
+      letter-spacing: 2px;
+      font-weight: 700;
+      text-shadow: 0 0 8px #00ff41;
+    }
+
+    .live-logs {
+      margin-top: 16px;
+      background: rgba(0, 0, 0, 0.88);
+      border: 1px solid #450a0a;
+      padding: 12px;
+      text-align: left;
+      font-size: 13px;
+      color: #00ff41;
+      line-height: 1.65;
+      min-height: 82px;
+    }
+
+    .live-logs .red-line {
+      color: #ff2a4b;
+      font-weight: bold;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #fca5a5;
+      margin-top: 14px;
+      font-weight: bold;
+    }
+
+    .danger-progress {
+      width: 100%;
+      height: 10px;
+      background: #1f0508;
+      border: 1px solid #ff002b;
+      margin-top: 5px;
+      overflow: hidden;
+    }
+
+    .danger-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #990019, #ff002b, #00ff41);
+      box-shadow: 0 0 18px #ff002b;
+      animation: hackFill 3.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+    }
+
+    @keyframes scanMove {
+      0% { top: 0%; }
+      100% { top: 100%; }
+    }
+
+    @keyframes spinRing {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes screenShake {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(-2px, 1px); }
+      50% { transform: translate(2px, -1px); }
+      75% { transform: translate(-1px, -2px); }
+      100% { transform: translate(1px, 2px); }
+    }
+
+    @keyframes alarmFlash {
+      0%, 100% { opacity: 0; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes pulseDanger {
+      from { transform: scale(0.95); }
+      to { transform: scale(1.12); }
+    }
+
+    @keyframes hardGlitch {
+      0% { transform: skewX(-6deg) translateX(-2px); text-shadow: 3px 0 #00ff41, -3px 0 #00e5ff; }
+      33% { transform: skewX(5deg) translateX(2px); text-shadow: -3px 0 #ff002b, 3px 0 #00ff41; }
+      66% { transform: skewX(-2deg); text-shadow: 2px 0 #ffffff, -2px 0 #ff002b; }
+      100% { transform: skewX(0deg); }
+    }
+
+    @keyframes hackFill {
+      0% { width: 0%; }
+      40% { width: 52%; }
+      75% { width: 86%; }
+      100% { width: 100%; }
+    }
+
+    @keyframes endIntro {
+      0% { opacity: 1; transform: scale(1); filter: brightness(1); visibility: visible; }
+      45% { opacity: 1; filter: brightness(3.2); }
+      100% { opacity: 0; transform: scale(1.2); visibility: hidden; pointer-events: none; }
+    }
+
+    /* =====================================================
+       2. MAIN IFRAME CONTAINER (लैपटॉप और मोबाइल एडजस्टेबल)
+       ===================================================== */
+    #mainFrameWrap {
+      width: 100vw;
+      height: 100vh;
+      background: #000;
+      overflow: hidden;
+    }
+
+    #mainFrameWrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    @media (max-width: 600px) {
+      .scary-title {
+        font-size: 22px;
+        letter-spacing: 1.5px;
+      }
+      .skull-alert {
+        font-size: 38px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. SS SUMAN HACKER CINEMATIC INTRO -->
+  <div id="sumanHackerIntro">
+    <canvas id="matrixCanvas"></canvas>
+    <div class="laser-scan"></div>
+    <div class="cyber-ring"></div>
+    <div class="red-flash"></div>
+
+    <div class="breach-box">
+      <div class="skull-alert">☠️</div>
+      <div class="danger-badge">CYBER OVERRIDE // SS-01</div>
+      <div class="scary-title">SS SUMAN HACKER</div>
+      <div class="sub-warning">ROOT SHELL &amp; TARGET LINK INJECTED</div>
+      <div class="live-logs" id="hackerLogs">
+        <div>&gt; INITIALIZING SS SUMAN PROTOCOL... [OK]</div>
+      </div>
+      <div class="progress-header">
+        <span>DECRYPTING TARGET</span>
+        <span id="percentText">0%</span>
+      </div>
+      <div class="danger-progress">
+        <div class="danger-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. MAIN LINK CONTAINER (यहाँ http://example.com की जगह अपना लिंक रखें) -->
+  <div id="mainFrameWrap">
+    <iframe src="sumanguptasky-ai.github.io/learning/" allowfullscreen></iframe>
+  </div>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById("matrixCanvas");
+      const ctx = canvas.getContext("2d");
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      const glyphs = "01☠☣☢#$%&@SUMAN987654321";
+      const fontSize = 16;
+      const columns = Math.floor(canvas.width / fontSize);
+      const drops = Array(columns).fill(1);
+
+      function drawScaryRain() {
+        ctx.fillStyle = "rgba(0, 0, 0, 0.1)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.font = "bold " + fontSize + "px monospace";
+
+        for (let i = 0; i < drops.length; i++) {
+          ctx.fillStyle = Math.random() > 0.35 ? "#ff002b" : "#00ff41";
+          const char = glyphs[Math.floor(Math.random() * glyphs.length)];
+          ctx.fillText(char, i * fontSize, drops[i] * fontSize);
+
+          if (drops[i] * fontSize > canvas.height && Math.random() > 0.96) {
+            drops[i] = 0;
+          }
+          drops[i]++;
+        }
+      }
+
+      const rainTimer = setInterval(drawScaryRain, 26);
+
+      // Live Terminal Logs
+      const logsEl = document.getElementById("hackerLogs");
+      setTimeout(() => {
+        logsEl.innerHTML += `<div class="red-line">&gt; BYPASSING SECURITY FIREWALL... [BREACHED]</div>`;
+      }, 950);
+      setTimeout(() => {
+        logsEl.innerHTML += `<div class="red-line">&gt; LOADING TARGET DESTINATION... [READY]</div>`;
+      }, 2100);
+      setTimeout(() => {
+        logsEl.innerHTML += `<div>&gt; ACCESS GRANTED BY SS SUMAN HACKER.</div>`;
+      }, 3200);
+
+      // Live Percentage Counter
+      const percentEl = document.getElementById("percentText");
+      let pct = 0;
+      const pctTimer = setInterval(() => {
+        pct += Math.floor(Math.random() * 9) + 3;
+        if (pct >= 100) {
+          pct = 100;
+          clearInterval(pctTimer);
+        }
+        if (percentEl) percentEl.textContent = pct + "%";
+      }, 140);
+
+      // Remove Intro After Completion
+      setTimeout(() => {
+        clearInterval(rainTimer);
+        clearInterval(pctTimer);
+        const intro = document.getElementById("sumanHackerIntro");
+        if (intro) intro.remove();
+      }, 5300);
+    })();
+  </script>
+
+</body>
+</html>
